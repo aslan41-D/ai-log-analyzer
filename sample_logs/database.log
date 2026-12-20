@@ -1,0 +1,7 @@
+2026-12-18 10:02:01 [ERROR] Login failed for user 'root' from 192.168.1.50 (password: yes)
+2026-12-18 10:02:02 [ERROR] Login failed for user 'root' from 192.168.1.50 (password: yes)
+2026-12-18 10:02:03 [ERROR] Login failed for user 'admin' from 203.0.113.7 (password: yes)
+2026-12-18 10:02:10 [INFO] User 'deploy' connected from 10.10.10.5
+2026-12-18 10:02:15 [WARN] Suspicious query from 'deploy': SELECT * FROM users INTO OUTFILE '/tmp/users.txt'
+2026-12-18 10:02:20 [WARN] Suspicious query: DROP TABLE audit_log
+2026-12-18 10:02:25 [WARN] Privileged statement: GRANT ALL PRIVILEGES ON *.* TO 'backup'@'%'

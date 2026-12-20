@@ -1,0 +1,10 @@
+Dec 18 10:00:01 soc-server sshd[1234]: Failed password for root from 192.168.1.50 port 22 ssh2
+Dec 18 10:00:02 soc-server sshd[1234]: Failed password for root from 192.168.1.50 port 22 ssh2
+Dec 18 10:00:03 soc-server sshd[1234]: Failed password for root from 192.168.1.50 port 22 ssh2
+Dec 18 10:00:04 soc-server sshd[1234]: Failed password for root from 192.168.1.50 port 22 ssh2
+Dec 18 10:00:05 soc-server sshd[1234]: Failed password for root from 192.168.1.50 port 22 ssh2
+Dec 18 10:00:06 soc-server sshd[1235]: Invalid user admin from 203.0.113.7 port 55123
+Dec 18 10:00:07 soc-server sshd[1236]: Failed password for invalid user admin from 203.0.113.7 port 55123 ssh2
+Dec 18 10:00:10 soc-server sshd[1240]: Accepted password for deploy from 10.10.10.5 port 40222 ssh2
+Dec 18 10:00:15 soc-server sudo: deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/cat /etc/shadow
+Dec 18 10:00:20 soc-server sshd[1241]: Failed password for root from 192.168.1.50 port 22 ssh2
