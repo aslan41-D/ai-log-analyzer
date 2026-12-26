@@ -36,11 +36,89 @@ ai-log-analyzer/
     └── live-tail.png
 ```
 
-Requirements
+## Requirements
 Python 3.9+
 
 A free Groq API key — create one at console.groq.com
 
 streamlit, openai (see requirements.txt)
 
+## Installation
+```bash
+git clone https://github.com/<your-username>/ai-log-analyzer.git
+cd ai-log-analyzer
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt
+Set your API key (never commit it):
+```
+```bash
+export GROQ_API_KEY="gsk_xxxxxxxxxxxxxxxx"
+```
+For persistence, add the same line to ~/.bashrc.
+
+## Usage
+Start the dashboard
+```bash
+streamlit run app.py
+```
+Open http://localhost:8501.
+
+## Mode 1 — File Analysis
+Go to the Dosya Analizi tab.
+
+Upload a log file (e.g., sample_logs/auth.log).
+
+Select the log type (SSH, Web, Database).
+
+Click AI ile Analiz Et.
+
+Review the AI-generated report.
+
+## Mode 2 — Live Tail
+In one terminal, start the demo log generator (leave it running):
+
+```bash
+touch /tmp/live_auth.log
+./generate_live_logs.sh /tmp/live_auth.log ssh
+```
+In the dashboard, go to Canlı Takip:
+
+Path: /tmp/live_auth.log
+
+Log type: SSH (auth.log)
+
+Click Canlı Takibi Başlat
+
+Suspicious events appear as new lines are written.
+
+Click Bu Olayları AI ile Analiz Et once enough events accumulate.
+
+> The live panel refreshes every 2 seconds using st.fragment(run_every=2) and tracks the file offset so only new lines are processed.
+
+Example AI Output
+Given repeated Failed password for root from 192.168.1.50, the model returns a structured Turkish summary:
+
+| Kriter        | Bilgi                                              |
+|---------------|----------------------------------------------------|
+| Saldırı Türü  | SSH Root Brute-Force (5 başarısız deneme)          |
+| Kaynak IP     | 192.168.1.50                                       |
+| Hedef         | root kullanıcısı, port 22                          |
+| Öneriler      | PermitRootLogin no, Fail2Ban, anahtar tabanlı SSH  |
+
+## Security Notes
+The API key is read from the GROQ_API_KEY environment variable; it is never hardcoded.
+
+.env and runtime artifacts are excluded via .gitignore.
+
+Sample logs contain only synthetic data and private IP ranges (RFC 1918 / TEST-NET).
+
+Screenshots: 
+
+<img width="1280" height="666" alt="scren" src="https://github.com/user-attachments/assets/3898cf64-d8e4-420f-a2b2-8e3757c08658" />
+<img width="1280" height="667" alt="photo_5872775656368705632_y" src="https://github.com/user-attachments/assets/351d7ae5-9a3c-47bf-accf-1726c71815e9" />
+<img width="1221" height="470" alt="photo_5872775656368705627_y" src="https://github.com/user-attachments/assets/5841a78f-a44d-4e1c-96ab-dbe1294545a3" />
+<img width="1280" height="619" alt="photo_5854873365095584712_y" src="https://github.com/user-attachments/assets/aee36c54-c19e-48e5-8863-1a3cafc9b05d" />
 
