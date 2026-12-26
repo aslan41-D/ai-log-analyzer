@@ -122,3 +122,7 @@ Screenshots:
 <img width="1221" height="470" alt="photo_5872775656368705627_y" src="https://github.com/user-attachments/assets/5841a78f-a44d-4e1c-96ab-dbe1294545a3" />
 <img width="1280" height="619" alt="photo_5854873365095584712_y" src="https://github.com/user-attachments/assets/aee36c54-c19e-48e5-8863-1a3cafc9b05d" />
 
+
+
+## Disclaimer
+> This tool is intended for educational and authorized security monitoring purposes only. Do not upload confidential production logs to third-party APIs without organizational approval.
